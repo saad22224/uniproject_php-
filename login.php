@@ -1,6 +1,6 @@
 <?php
+// require_once 'includes/header.php';
 require_once 'config/db.php';
-include 'includes/header.php';
 
 // Redirect if already logged in
 if (isset($_SESSION['user_id'])) {
@@ -22,12 +22,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $user = $stmt->fetch();
 
         if ($user && password_verify($password, $user['password'])) {
-            // Set session variables
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['first_name'] = $user['first_name'];
             $_SESSION['last_name'] = $user['last_name'];
             $_SESSION['role'] = $user['role'];
-            
+
             header("Location: index.php");
             exit;
         } else {
@@ -35,7 +34,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+include 'includes/header.php';
 ?>
+
 
 <h2>Login</h2>
 
