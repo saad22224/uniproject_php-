@@ -25,6 +25,6 @@ CREATE TABLE IF NOT EXISTS announcements (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- Insert a default admin user (password: admin123)
+-- Insert a default admin user (password: 100200300)
 INSERT IGNORE INTO users (first_name, last_name, email, password, role) 
 VALUES ('Admin', 'User', 'admin@gmail.com', '$2y$12$7YN6NoZpqh319.LOClljUO3kST4fkmH6OraiZTh3QDoOXnfT.mul2', 'admin');
